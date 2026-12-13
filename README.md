@@ -37,7 +37,7 @@ pip install -r requirements.txt
 Then run the scripts in this order:
 
 1. `python src/collect.py`: downloads the prices to `data/raw/prices.csv` (about 30 seconds)
-2. `python src/clean.py`: removes duplicates and fills short gaps, saves `data/processed/prices_clean.csv`
+2. `python src/clean.py`: removes duplicates, fills short gaps, fixes types and flags extreme moves, saves `data/processed/prices_clean.csv`
 
 ## How we work
 
