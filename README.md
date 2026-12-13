@@ -10,7 +10,7 @@ We collect 5 years of daily prices for 15-20 stocks with the yfinance API, clean
 
 | Member | GitHub | Role |
 |---|---|---|
-| Anas | @boicodingteez | Lead, research question, policies, final report, slides |
+| Anas | @boicodingteez | Lead, research question and KPIs, final report, slides |
 | Ogoluwa | @adeniranogooluwa-creator | Data acquisition (stock list, yfinance script, data source) |
 | Ali | @Assembler02 | Cleaning, features, SQLite database |
 | Eisa | @3eisa | Exploratory analysis, clustering, prediction, charts |
