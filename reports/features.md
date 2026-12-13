@@ -38,3 +38,27 @@ We tested this: changing every price after day 500 left all features up to day 5
 | Rows without a target (the last 5 days, no "next week" yet) | 95 |
 
 The 95 rows without a target are kept in the file, but models must skip them.
+
+## Standardization
+
+Code: `src/preprocess.py`. The models import it; it is not a separate step to run.
+
+**What:** each model feature is turned into a z-score: (value - mean) / standard deviation, so every feature has mean 0 and standard deviation 1. K-means measures distances, so without this the feature with the biggest numbers would decide the clusters on its own.
+
+**Features used by the models (9):** `return`, `log_return`, `price_to_ma_5`, `price_to_ma_20`, `price_to_ma_50`, `vol_5`, `vol_20`, `volume_ratio_20`, `range_pct`. Raw price levels (`open`, `close`, `ma_5`, ...) are left out, because they mostly say how expensive a share is, not how it behaves.
+
+**No leaking test data:**
+
+- The data is split by date, never at random. The last 20% of trading days (2025-12-09 to 2026-11-20) is the test set.
+- The 5 trading days before the split are removed from training. Their target (next week's volatility) would use prices from the test period.
+- The mean and standard deviation come from the training data only, then the same numbers are applied to the test data.
+- In cross-validation the scaler sits inside the model pipeline, so it is re-fitted on each fold's training part.
+
+**Checked:** the scaler's means match the training data and not the full data; scaled training features have mean 0 and standard deviation 1; there are 6 trading days between the last training day and the first test day.
+
+| Set | Dates | Rows |
+|---|---|---|
+| Train | 2022-02-10 to 2025-12-01 | 17,190 |
+| Test | 2025-12-09 to 2026-11-20 | 4,320 |
+
+(18 stocks; the S&P 500 is left out of the models, and the last 5 days have no target.)
