@@ -39,6 +39,40 @@ Then run the scripts in this order:
 1. `python src/collect.py`: downloads the prices to `data/raw/prices.csv` (about 30 seconds)
 2. `python src/clean.py`: removes duplicates, fills short gaps, fixes types and flags extreme moves, saves `data/processed/prices_clean.csv`
 3. `python src/features.py`: builds returns, moving averages, volatility and the next-week volatility target, saves `data/processed/features.csv`
+4. `python src/load_db.py`: loads everything into the SQLite database `data/stocks.db`
+
+## Database
+
+`data/stocks.db` has 4 tables: `stocks` (ticker, sector), `prices_raw`, `prices_clean` and `features`. Each price table has one row per (ticker, date). Open it with `sqlite3 data/stocks.db`.
+
+Average yearly volatility per sector:
+
+```sql
+SELECT s.sector,
+       ROUND(AVG(f.vol_20) * SQRT(252) * 100, 1) AS avg_annual_vol_pct
+FROM features f JOIN stocks s USING (ticker)
+WHERE s.is_benchmark = 0
+GROUP BY s.sector
+ORDER BY avg_annual_vol_pct DESC;
+```
+
+The 5 biggest daily moves:
+
+```sql
+SELECT date, ticker, ROUND(log_return * 100, 1) AS move_pct
+FROM features
+WHERE extreme_move = 1
+ORDER BY ABS(log_return) DESC
+LIMIT 5;
+```
+
+Load a table into pandas:
+
+```python
+import sqlite3, pandas as pd
+con = sqlite3.connect("data/stocks.db")
+df = pd.read_sql("SELECT * FROM features WHERE ticker = 'AAPL'", con, parse_dates=["date"])
+```
 
 ## How we work
 
