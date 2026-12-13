@@ -38,6 +38,7 @@ Then run the scripts in this order:
 
 1. `python src/collect.py`: downloads the prices to `data/raw/prices.csv` (about 30 seconds)
 2. `python src/clean.py`: removes duplicates, fills short gaps, fixes types and flags extreme moves, saves `data/processed/prices_clean.csv`
+3. `python src/features.py`: builds returns, moving averages, volatility and the next-week volatility target, saves `data/processed/features.csv`
 
 ## How we work
 
