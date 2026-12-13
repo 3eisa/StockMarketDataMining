@@ -41,6 +41,16 @@ Then run the scripts in this order:
 3. `python src/features.py`: builds returns, moving averages, volatility and the next-week volatility target, saves `data/processed/features.csv`
 4. `python src/load_db.py`: loads everything into the SQLite database `data/stocks.db`
 
+Then run the notebooks in this order. Each one needs files made by the steps before it. To run one without opening Jupyter: `jupyter nbconvert --to notebook --execute --inplace notebooks/<name>.ipynb`
+
+5. `notebooks/eda.ipynb`: exploratory analysis, 4 charts
+6. `notebooks/clustering.ipynb`: k-means clustering, 3 charts. Also saves `data/processed/stock_clusters.csv`
+7. `notebooks/prediction.ipynb`: the 3 volatility models, 2 charts
+8. `notebooks/evaluation.ipynb`: cross-validation and final test, 2 charts. Needs `stock_clusters.csv` from step 6
+9. `notebooks/final_charts.ipynb`: the model comparison chart
+
+The 5 charts for the report and slides are listed in `charts/README.md`.
+
 ## Database
 
 `data/stocks.db` has 4 tables: `stocks` (ticker, sector), `prices_raw`, `prices_clean` and `features`. Each price table has one row per (ticker, date). Open it with `sqlite3 data/stocks.db`.
