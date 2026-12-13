@@ -34,7 +34,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The scripts in `src/` will be listed here as they are added.
+Then run the scripts in this order:
+
+1. `python src/collect.py`: downloads the prices to `data/raw/prices.csv` (about 30 seconds)
 
 ## How we work
 
