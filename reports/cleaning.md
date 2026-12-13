@@ -41,7 +41,7 @@ Result: 23,826 rows in and 23,826 rows out, with no missing values and no duplic
 | Data errors (jump and snap back) | 0 |
 | Real moves, kept | 47 |
 
-All 47 are real market events, for example the tariff sell-off on 2025-04-03 and the rebound on 2025-04-09 (several stocks and the S&P 500), and UNH falling 25% on 2025-04-17.
+All 47 are real market events, for example the tariff sell-off on 2025-04-03 and the rebound on 2025-04-09 (several stocks and the S&P 500), and UNH falling 22% on 2025-04-17 (a daily log return of -25%).
 
 **Why we keep them:** our target is volatility. Removing or capping the biggest moves would remove the thing we are trying to predict. Instead, each one is marked in the `extreme_move` column, so charts and models can find them.
 
